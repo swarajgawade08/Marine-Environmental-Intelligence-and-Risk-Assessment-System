@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Submit Incident | Seamudra</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f0f4f8; }
+        .form-card { background-color: white; padding: 2rem; border-radius: 1rem; box-shadow: 0 10px 25px rgba(0,0,0,0.08); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .form-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.12); }
+        input, select, textarea { border: 1px solid #cbd5e0; padding: 0.75rem 1rem; border-radius: 0.5rem; width: 100%; margin-top: 0.5rem; }
+        button { background-color: #2563eb; color: white; padding: 0.75rem 1.5rem; border-radius: 0.5rem; font-weight: 600; transition: all 0.3s ease; }
+        button:hover { background-color: #1d4ed8; transform: scale(1.05); }
+        .nav-btn { text-decoration: none; font-weight: 600; color: white; padding: 0.5rem 1rem; background: #1d4ed8; border-radius: 0.5rem; transition: background 0.3s; }
+        .nav-btn:hover { background: #2563eb; }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="flex justify-between items-center p-4 bg-gradient-to-r from-blue-900 to-blue-700 text-white shadow-md">
+    <h1 class="text-2xl font-bold">🌊 Seamudra</h1>
+    <a href="index.html" class="nav-btn">Back to Home</a>
+</nav>
+
+<!-- Form Section -->
+<section class="flex justify-center items-center min-h-screen p-6">
+    <div class="form-card w-full max-w-lg">
+        <h2 class="text-2xl font-bold text-blue-900 mb-6 text-center">Submit an Ocean Incident</h2>
+        <form id="incidentForm">
+            <label class="font-semibold">Your Name</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
+
+            <label class="font-semibold mt-4">Location</label>
+            <input type="text" id="location" placeholder="Enter location of incident" required>
+
+            <label class="font-semibold mt-4">Threat Level</label>
+            <select id="threat" required>
+                <option value="" disabled selected>Select threat level</option>
+                <option value="Mild">Mild</option>
+                <option value="Moderate">Moderate</option>
+                <option value="High">High</option>
+                <option value="Critical">Critical</option>
+            </select>
+
+            <label class="font-semibold mt-4">Description</label>
+            <textarea id="description" placeholder="Describe the incident..." rows="4" required></textarea>
+
+            <label class="font-semibold mt-4">Image URL</label>
+            <input type="url" id="image" placeholder="Enter image URL (optional)">
+
+            <div class="text-center mt-6">
+                <button type="submit">Submit Report</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<script>
+    const form = document.getElementById('incidentForm');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('name').value;
+        const location = document.getElementById('location').value;
+        const threat = document.getElementById('threat').value;
+        const description = document.getElementById('description').value;
+        const image = document.getElementById('image').value || 'No image provided';
+
+        // SweetAlert popup
+        Swal.fire({
+            title: 'Report Submitted!',
+            html: `
+                <b>Name:</b> ${name} <br>
+                <b>Location:</b> ${location} <br>
+                <b>Threat Level:</b> ${threat} <br>
+                <b>Description:</b> ${description} <br>
+                <b>Image URL:</b> ${image}
+            `,
+            icon: 'success',
+            confirmButtonText: 'OK'
+        });
+
+        // Clear form
+        form.reset();
+    });
+</script>
+
+</body>
+</html>
